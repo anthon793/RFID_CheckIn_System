@@ -691,47 +691,38 @@
       width: 24px !important;
     }
   </style>
+  <link rel="stylesheet" href="dist/css/checkin.css">
 </head>
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition sidebar-mini layout-fixed checkin-app">
 <div class="wrapper">
 
   
 
   <!-- Navbar -->
-  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light" aria-label="Account and display controls">
     <!-- Left navbar links -->
     <ul class="navbar-nav">
       <li class="nav-item">
-        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        <button class="nav-link" type="button" data-widget="pushmenu" aria-label="Toggle navigation" aria-controls="app-sidebar"><i class="fas fa-bars" aria-hidden="true"></i></button>
       </li>
-      <?php if (basename($_SERVER['PHP_SELF']) !== 'index.php'): ?>
-        <li class="nav-item d-none d-md-inline-block ml-2">
-          <div class="navbar-search">
-            <i class="fas fa-search"></i>
-            <input class="form-control js-table-search" type="search" placeholder="Search records, users, card IDs..." aria-label="Search">
-          </div>
-        </li>
-      <?php endif; ?>
+      <li class="nav-item topbar-context">RFID Check-In</li>
     </ul>
 
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
       <li class="nav-item d-none d-sm-inline-flex align-items-center">
-        <a class="nav-link" data-widget="fullscreen" href="#" role="button">
-          <i class="fas fa-expand-arrows-alt"></i>
-        </a>
+        <button class="nav-link" type="button" data-widget="fullscreen" aria-label="Toggle fullscreen">
+          <i class="fas fa-expand-arrows-alt" aria-hidden="true"></i>
+        </button>
       </li>
-      <li class="nav-item d-none d-sm-inline-flex align-items-center">
+      <li class="nav-item d-inline-flex align-items-center">
         <div class="dropdown ml-2">
-          <a class="account-trigger" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="topbar-avatar"><?php echo e(strtoupper(substr($_SESSION['username'] ?? 'A', 0, 2))); ?></span>
-            <span class="text-left">
-              <span class="account-name d-block"><?php echo e($_SESSION['username'] ?? 'Admin'); ?></span>
-              <span class="role-pill">Admin</span>
-            </span>
-            <i class="fas fa-chevron-down text-muted ml-1"></i>
-          </a>
-          <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <button class="account-trigger" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-label="Account menu" aria-haspopup="true" aria-expanded="false">
+            <span class="topbar-avatar" aria-hidden="true"><?php echo e(strtoupper(substr($_SESSION['username'] ?? 'A', 0, 2))); ?></span>
+            <span class="account-name d-none d-sm-block"><?php echo e($_SESSION['username'] ?? 'Admin'); ?></span>
+            <i class="fas fa-chevron-down text-muted" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
             <a class="dropdown-item" href="profile.php">Profile</a>
             <a class="dropdown-item" href="logout.php">Logout</a>
           </div>

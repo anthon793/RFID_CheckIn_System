@@ -74,26 +74,32 @@ include 'header.php';
           <div class="card">
             <div class="card-header d-flex align-items-center justify-content-between">
               <div>
-                <h3 class="table-title">Records Table</h3>
+                <h2 class="overview-section-title mb-1">Attendance history</h2>
                 <p class="table-subtitle">Grouped by check-in date</p>
               </div>
             </div>
             <!-- /.card-header -->
             <div class="card-body">
-              <form method="GET" class="form-inline mb-3">
-                <div class="form-group mr-2">
-                  <label for="record_date" class="mr-2">Filter by date</label>
-                  <input type="date" name="record_date" id="record_date" class="form-control" value="<?php echo e($selected_date); ?>">
+              <div class="table-toolbar">
+                <div class="table-search">
+                  <i class="fas fa-search" aria-hidden="true"></i>
+                  <input class="form-control js-table-search" type="search" placeholder="Search check-ins" aria-label="Search check-ins">
                 </div>
-                <button type="submit" class="btn btn-primary mr-2">
-                  <i class="fas fa-filter"></i> Filter
-                </button>
-                <?php if ($date_filter): ?>
-                  <a href="records.php" class="btn btn-outline-secondary">
-                    <i class="fas fa-times"></i> Clear
-                  </a>
-                <?php endif; ?>
-              </form>
+                <form method="GET" class="date-filter">
+                  <div class="filter-field">
+                    <label for="record_date">Date</label>
+                    <input type="date" name="record_date" id="record_date" class="form-control" value="<?php echo e($selected_date); ?>">
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-filter" aria-hidden="true"></i> Filter
+                  </button>
+                  <?php if ($date_filter): ?>
+                    <a href="records.php" class="btn btn-outline-secondary">
+                      <i class="fas fa-times" aria-hidden="true"></i> Clear
+                    </a>
+                  <?php endif; ?>
+                </form>
+              </div>
               <div class="table-responsive">
               <table id="example2" class="table app-table mb-0">
                 <thead>

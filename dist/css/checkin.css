@@ -1,0 +1,565 @@
+:root {
+  --checkin-ink: #171b32;
+  --checkin-muted: #57627a;
+  --checkin-border: #e4e8f1;
+  --checkin-canvas: #f5f7fc;
+  --checkin-accent: #5145cd;
+  --checkin-accent-dark: #4034b3;
+  --checkin-tint: #eeecff;
+  --checkin-navy: #151832;
+  --checkin-night: linear-gradient(112deg, #171b3d 5%, #302773 100%);
+}
+
+.checkin-app {
+  --app-ink: var(--checkin-ink);
+  --app-muted: var(--checkin-muted);
+  --app-border: var(--checkin-border);
+  --app-soft: var(--checkin-canvas);
+  --app-primary: var(--checkin-accent);
+  --app-primary-soft: var(--checkin-tint);
+  --sidebar-bg: var(--checkin-navy);
+  --sidebar-hover: #25294a;
+  --sidebar-active: #5145cd;
+}
+
+.checkin-app .main-sidebar {
+  box-shadow: none !important;
+}
+
+.checkin-app .brand-link {
+  min-height: 73px;
+  padding-block: .85rem;
+}
+
+.checkin-app .brand-mark,
+.checkin-auth .auth-brand-icon {
+  background: #6255e4;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .18);
+  flex-shrink: 0;
+}
+
+.checkin-app .brand-title {
+  font-size: 1.02rem;
+  letter-spacing: -.025em;
+}
+
+.checkin-app .sidebar .nav-sidebar > .nav-item > .nav-link {
+  color: #d0d5e9;
+  gap: .65rem;
+  margin-bottom: .42rem;
+  width: 100%;
+}
+
+.checkin-app .sidebar .nav-sidebar .nav-icon {
+  margin: 0;
+}
+
+.checkin-app .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+  box-shadow: none;
+  color: #fff !important;
+}
+
+.checkin-app .main-header {
+  min-height: 73px;
+  padding-inline: clamp(.75rem, 2.5vw, 2rem);
+}
+
+.checkin-app .main-header button.nav-link,
+.checkin-app .account-trigger {
+  background: transparent;
+  cursor: pointer;
+}
+
+.checkin-app .main-header button.nav-link {
+  border: 1px solid var(--checkin-border);
+  height: 38px;
+  min-width: 38px;
+  padding: 0;
+}
+
+.checkin-app .main-header button.nav-link:hover,
+.checkin-app .account-trigger:hover {
+  background: var(--checkin-canvas);
+}
+
+.topbar-context {
+  align-self: center;
+  color: var(--checkin-muted);
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.checkin-app .main-header > .navbar-nav:first-child {
+  gap: .8rem;
+}
+
+.checkin-app .topbar-avatar {
+  background: var(--checkin-tint);
+  color: var(--checkin-accent-dark);
+  font-size: .8rem;
+  height: 34px;
+  width: 34px;
+}
+
+.checkin-app .account-trigger {
+  gap: .6rem;
+}
+
+.checkin-app .account-trigger > i {
+  font-size: .65rem;
+}
+
+.checkin-app .dropdown-menu {
+  border: 1px solid var(--checkin-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(22, 27, 54, .11);
+}
+
+.checkin-app .content-wrapper {
+  --page-padding: clamp(.75rem, 2.5vw, 2rem);
+}
+
+.checkin-app .content-wrapper > .content-header,
+.checkin-app .content-wrapper > .content {
+  padding-inline: var(--page-padding);
+}
+
+.checkin-app .content-header {
+  padding-block: 1.7rem 1.15rem;
+}
+
+.checkin-app .content-wrapper > .content-header > .container-fluid,
+.checkin-app .content-wrapper > .content > .container-fluid {
+  max-width: 1460px;
+  padding-inline: 0;
+}
+
+.checkin-app h1,
+.checkin-auth h1 {
+  font-size: clamp(1.85rem, 3.3vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+
+.checkin-app .content-header h1 + p {
+  margin-top: .5rem;
+}
+
+.checkin-app .card,
+.checkin-auth .register-box .card {
+  border: 1px solid var(--checkin-border);
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(27, 33, 65, .035);
+}
+
+.checkin-app .card-header:first-child {
+  border-radius: 15px 15px 0 0;
+}
+
+.checkin-app .main-footer {
+  background: transparent;
+  border-top-color: var(--checkin-border);
+  color: var(--checkin-muted);
+  font-size: .8rem;
+  padding-inline: clamp(.75rem, 2.5vw, 2rem);
+}
+
+.checkin-app .btn,
+.checkin-auth .btn {
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.checkin-app .btn-primary,
+.checkin-auth .btn-primary {
+  background: var(--checkin-accent);
+  border-color: var(--checkin-accent);
+}
+
+.checkin-app .btn-primary:hover,
+.checkin-app .btn-primary:focus,
+.checkin-auth .btn-primary:hover,
+.checkin-auth .btn-primary:focus {
+  background: var(--checkin-accent-dark);
+  border-color: var(--checkin-accent-dark);
+}
+
+.checkin-app .form-control,
+.checkin-auth .form-control {
+  border-color: #dce1ee;
+  border-radius: 9px;
+}
+
+.checkin-app .form-control:focus,
+.checkin-auth .form-control:focus {
+  border-color: var(--checkin-accent);
+  box-shadow: 0 0 0 .2rem rgba(81, 69, 205, .14);
+}
+
+.checkin-app :is(a, button):focus-visible,
+.checkin-auth :is(a, button):focus-visible {
+  outline: 2px solid #8277f5;
+  outline-offset: 3px;
+}
+
+.overview-hero,
+.checkin-auth .auth-panel {
+  background: var(--checkin-night);
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.overview-hero::before,
+.checkin-auth .auth-panel::before {
+  background: repeating-radial-gradient(circle, transparent 0 32px, rgba(214, 209, 255, .19) 33px 34px, transparent 35px 60px);
+  content: "";
+  height: 520px;
+  position: absolute;
+  right: -88px;
+  top: -95px;
+  width: 520px;
+  z-index: -1;
+}
+
+.overview-hero {
+  align-items: end;
+  border-radius: 20px;
+  color: #fff;
+  display: flex;
+  gap: 1.3rem;
+  justify-content: space-between;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+}
+
+.overview-hero h1 {
+  margin: 0;
+}
+
+.overview-date,
+.overview-greeting {
+  color: #e2dfff;
+  margin: 0;
+}
+
+.overview-date {
+  align-items: center;
+  display: flex;
+  font-size: .82rem;
+  font-weight: 600;
+  gap: .5rem;
+  margin-bottom: .7rem;
+}
+
+.overview-hero .overview-greeting {
+  margin-top: .55rem;
+}
+
+.overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.overview-actions .top-action-btn {
+  height: 42px;
+  white-space: nowrap;
+}
+
+.overview-actions .hero-primary {
+  background: #fff;
+  color: #302773;
+}
+
+.overview-actions .hero-primary:hover {
+  background: #ece9ff;
+  color: #302773;
+}
+
+.overview-actions .hero-secondary {
+  background: #302773;
+  border-color: #9288df;
+  color: #fff;
+}
+
+.overview-actions .hero-secondary:hover {
+  background: #423590;
+  color: #fff;
+}
+
+.checkin-app .stat-card {
+  min-height: 111px;
+}
+
+.checkin-app .stat-card .stat-icon {
+  border-radius: 12px;
+  flex: 0 0 38px;
+  height: 38px;
+  margin-left: .4rem;
+}
+
+.checkin-app .stat-label {
+  font-size: .83rem;
+  letter-spacing: 0;
+}
+
+.checkin-app .stat-value {
+  font-size: 2.15rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.06em;
+}
+
+.stat-icon-primary { background: #eeecff; color: #4c3fcb; }
+.stat-icon-green { background: #e1f7ef; color: #147255; }
+.stat-icon-blue { background: #e8f3ff; color: #215fa0; }
+.stat-icon-orange { background: #fff0df; color: #915017; }
+
+.overview-section-title {
+  color: var(--checkin-ink);
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.overview-detail-card {
+  height: calc(100% - 1rem);
+}
+
+.overview-detail-card .card-header {
+  border-bottom: 0;
+  padding-bottom: .5rem !important;
+}
+
+.overview-detail-card .card-body {
+  padding-top: .65rem !important;
+}
+
+.overview-detail-card .trend-empty {
+  background: var(--checkin-canvas);
+  border: 1px dashed #dce1ee;
+  border-radius: 12px;
+  min-height: 184px;
+}
+
+.checkin-app .chart-area {
+  fill: rgba(81, 69, 205, .10);
+}
+
+.checkin-app .line-chart {
+  display: block;
+  height: auto;
+}
+
+.checkin-app .action-button {
+  border-color: var(--checkin-border);
+  border-radius: 10px;
+  font-weight: 650;
+  padding: .63rem .75rem;
+}
+
+.checkin-app .action-button:hover {
+  background: var(--checkin-canvas);
+  border-color: #cac5ee;
+}
+
+.action-button > i:first-child {
+  text-align: center;
+  width: 1.2rem;
+}
+
+.action-arrow {
+  color: var(--checkin-muted);
+  font-size: .64rem;
+  margin-left: auto;
+}
+
+.overview-table-header {
+  align-items: center;
+  display: flex;
+  gap: .75rem;
+  justify-content: space-between;
+}
+
+.overview-table-header::after {
+  display: none;
+}
+
+.overview-table-link {
+  align-items: center;
+  color: var(--checkin-accent-dark);
+  display: inline-flex;
+  font-size: .82rem;
+  font-weight: 700;
+  gap: .45rem;
+  white-space: nowrap;
+}
+
+.checkin-app .app-table thead th {
+  background: #f6f7fd;
+  border-top: 0;
+  color: #546077;
+  font-size: .75rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.checkin-app .app-table td {
+  white-space: nowrap;
+}
+
+.checkin-app .id-badge {
+  background: var(--checkin-tint);
+  border-color: transparent;
+  border-radius: 7px;
+  color: var(--checkin-accent-dark);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .82rem;
+}
+
+.table-toolbar,
+.date-filter,
+.filter-field {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.table-toolbar {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.table-search {
+  flex: 0 1 19rem;
+  position: relative;
+}
+
+.table-search i {
+  color: var(--checkin-muted);
+  left: .75rem;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.table-search .form-control {
+  padding-left: 2.25rem;
+}
+
+.filter-field label {
+  margin-bottom: 0;
+}
+
+.checkin-auth {
+  --auth-primary: var(--checkin-accent);
+  background: var(--checkin-canvas);
+  color: var(--checkin-ink);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.checkin-auth .auth-panel {
+  justify-content: flex-start;
+}
+
+.checkin-auth .auth-panel::before {
+  bottom: -125px;
+  top: auto;
+}
+
+.checkin-auth .auth-copy {
+  margin-block: auto;
+  padding-block: 2.25rem;
+}
+
+.checkin-auth .auth-copy p {
+  color: #e2dfff;
+  font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.28;
+  margin: 0;
+  max-width: 16ch;
+}
+
+.checkin-auth .auth-card {
+  border-radius: 20px;
+  box-shadow: 0 14px 40px rgba(23, 27, 50, .07);
+  padding: clamp(1.4rem, 4vw, 2.7rem);
+}
+
+.checkin-auth.register-page {
+  height: auto;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.checkin-auth .register-box {
+  max-width: 430px;
+  width: 100%;
+}
+
+@media (max-width: 991.98px) {
+  .overview-detail-card {
+    height: auto;
+  }
+
+  .checkin-auth .auth-panel {
+    min-height: 0;
+    padding: 1.5rem;
+  }
+
+  .checkin-auth .auth-copy {
+    padding-block: 1.25rem 0;
+  }
+
+  .checkin-auth .auth-copy p {
+    max-width: 26ch;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .overview-hero {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .table-search {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 767.98px) {
+  .overview-metrics {
+    margin-inline: -.375rem;
+  }
+
+  .overview-metrics > div {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding-inline: .375rem;
+  }
+
+  .overview-metrics .stat-card {
+    height: calc(100% - 1rem);
+    min-height: 105px;
+  }
+
+  .overview-metrics .stat-card .card-body {
+    padding: .85rem !important;
+  }
+
+  .overview-metrics .stat-card .card-body > .d-flex {
+    position: relative;
+  }
+
+  .checkin-app .overview-metrics .stat-icon {
+    bottom: 0;
+    height: 32px;
+    position: absolute;
+    right: 0;
+    width: 32px;
+  }
+}

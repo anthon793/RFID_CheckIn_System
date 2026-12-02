@@ -1,0 +1,102 @@
+[
+    {
+        "id": "22666bee47dfbed4",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2953b4ea26f71ddb",
+        "type": "MySQLdatabase",
+        "name": "",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "checkin_system",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "14574deaaed59292",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM9",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "40811dce6983c4ed",
+        "type": "serial in",
+        "z": "22666bee47dfbed4",
+        "name": "COM9",
+        "serial": "14574deaaed59292",
+        "x": 70,
+        "y": 60,
+        "wires": [
+            [
+                "696cefa4eaaa6b9e"
+            ]
+        ]
+    },
+    {
+        "id": "696cefa4eaaa6b9e",
+        "type": "json",
+        "z": "22666bee47dfbed4",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "4dc9a53879c5685f"
+            ]
+        ]
+    },
+    {
+        "id": "4dc9a53879c5685f",
+        "type": "function",
+        "z": "22666bee47dfbed4",
+        "name": "function",
+        "func": "// 1. Parse the incoming payload (ensure a JSON node precedes this)\nvar user = msg.payload;\n\n// 2. Extract the specific fields sent by the Arduino\nvar name = user.Name;\nvar matric = user.MatricNumber;\nvar card = user.CardID;\n\n// 3. Set the payload as an array of values for the SQL '?' placeholders\nmsg.payload = [name, matric, card];\n\n// 4. Define the SQL query in the topic\nmsg.topic = 'INSERT INTO records(name, matricnum, cardid) VALUES (?, ?, ?);';\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 260,
+        "y": 220,
+        "wires": [
+            [
+                "e4c8e2606de991a4"
+            ]
+        ]
+    },
+    {
+        "id": "e4c8e2606de991a4",
+        "type": "mysql",
+        "z": "22666bee47dfbed4",
+        "mydb": "2953b4ea26f71ddb",
+        "name": "",
+        "x": 440,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    }
+]

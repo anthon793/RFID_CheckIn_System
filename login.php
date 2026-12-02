@@ -201,39 +201,34 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="dist/css/checkin.css">
 </head>
-<body>
+<body class="checkin-auth">
 <main class="auth-shell">
   <section class="auth-panel">
     <div class="auth-brand">
       <span class="auth-brand-icon"><i class="fas fa-fingerprint"></i></span>
       <span>
         <span class="auth-brand-title">RFID Check-In</span>
-        <span class="auth-brand-subtitle">Access Platform</span>
       </span>
     </div>
 
     <div class="auth-copy">
-      <h1>Monitor access activity with confidence.</h1>
-      <p>Sign in to review RFID check-ins, manage dashboard users, and keep attendance records organized in real time.</p>
-    </div>
-
-    <div class="auth-meta">
-      <i class="fas fa-shield-alt mr-2"></i> Secure administrator access
+      <p>Review attendance, find check-in records, and manage dashboard accounts.</p>
     </div>
   </section>
 
   <section class="auth-form-wrap">
     <div class="auth-card">
-      <h2>Welcome back</h2>
-      <p class="text-muted mb-4">Enter your credentials to continue.</p>
+      <h1>Sign in</h1>
+      <p class="text-muted mb-4">Use your dashboard account to continue.</p>
 
       <form action="login_process.php" method="post">
         <div class="form-group">
           <label for="email">Email address</label>
           <div class="auth-input">
             <i class="fas fa-envelope"></i>
-            <input type="email" class="form-control" id="email" placeholder="admin@example.com" name="email" required>
+            <input type="email" class="form-control" id="email" placeholder="admin@example.com" name="email" autocomplete="username" required>
           </div>
         </div>
 
@@ -241,7 +236,7 @@
           <label for="user_password">Password</label>
           <div class="auth-input has-toggle">
             <i class="fas fa-lock"></i>
-            <input type="password" class="form-control" id="user_password" placeholder="Enter password" name="user_password" required>
+            <input type="password" class="form-control" id="user_password" placeholder="Enter password" name="user_password" autocomplete="current-password" required>
             <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
               <span class="fas fa-eye"></span>
             </button>

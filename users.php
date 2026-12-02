@@ -105,12 +105,6 @@ $count = 0;
           <h1 class="m-0 font-weight-bold">User Management</h1>
           <p class="text-muted mb-0">Manage dashboard administrators and account details.</p>
         </div>
-        <div class="col-sm-6">
-          <ol class="breadcrumb float-sm-right">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
-            <li class="breadcrumb-item active">DataTables</li>
-          </ol>
-        </div>
       </div>
     </div><!-- /.container-fluid -->
   </section>
@@ -124,8 +118,7 @@ $count = 0;
             <div class="card-header">
               <div class="d-flex align-items-center justify-content-between w-100">
               <div>
-                <h3 class="table-title">Users Table</h3>
-                <p class="table-subtitle">Administrator accounts with edit and delete controls</p>
+                <h2 class="overview-section-title mb-0">Dashboard accounts</h2>
               </div>
               <a href="adduser.php" class="btn btn-primary btn-sm">
                 <i class="fas fa-user-plus"></i> Add User
@@ -134,6 +127,12 @@ $count = 0;
             </div>
             <!-- /.card-header -->
             <div class="card-body">
+              <div class="table-toolbar">
+                <div class="table-search">
+                  <i class="fas fa-search" aria-hidden="true"></i>
+                  <input class="form-control js-table-search" type="search" placeholder="Search users" aria-label="Search users">
+                </div>
+              </div>
               <div class="table-responsive">
               <table id="example2" class="table app-table mb-0">
                 <thead>

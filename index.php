@@ -56,7 +56,6 @@ for ($i = 6; $i >= 0; $i--) {
 $show_empty_trend = $weekly_total === 0;
 
 $chart_width = 520;
-$chart_height = 120;
 $chart_top = 28;
 $chart_bottom = 108;
 $chart_points = [];
@@ -77,19 +76,20 @@ include('dashboard.php');
 ?>
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
-  <div class="content-header">
+  <div class="content-header overview-header">
     <div class="container-fluid">
-      <div class="row mb-2 align-items-center">
-        <div class="col-sm-8">
-          <h1 class="m-0 font-weight-bold">Dashboard Overview</h1>
-          <p class="text-muted mb-0">Welcome back, <?php echo e($_SESSION['username'] ?? 'Admin'); ?>. Here is what is happening today.</p>
+      <div class="overview-hero">
+        <div class="overview-intro">
+          <p class="overview-date"><i class="far fa-calendar" aria-hidden="true"></i> <?php echo e(date('l, F j, Y')); ?></p>
+          <h1>Check-in overview</h1>
+          <p class="overview-greeting">Welcome back, <?php echo e($_SESSION['username'] ?? 'Admin'); ?>.</p>
         </div>
-        <div class="col-sm-4 text-sm-right mt-3 mt-sm-0">
-          <a href="records.php" class="btn btn-primary top-action-btn">
-            <i class="fas fa-table"></i> View Records
+        <div class="overview-actions">
+          <a href="records.php" class="btn hero-primary top-action-btn">
+            View records <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </a>
-          <a href="adduser.php" class="btn btn-outline-secondary top-action-btn ml-1">
-            <i class="fas fa-user-plus"></i> Add User
+          <a href="adduser.php" class="btn hero-secondary top-action-btn">
+            <i class="fas fa-user-plus" aria-hidden="true"></i> Add user
           </a>
         </div>
       </div>
@@ -98,7 +98,7 @@ include('dashboard.php');
 
   <section class="content">
     <div class="container-fluid">
-      <div class="row">
+      <div class="row overview-metrics">
         <div class="col-xl-3 col-md-6">
           <div class="card stat-card">
             <div class="card-body p-4">
@@ -108,10 +108,9 @@ include('dashboard.php');
                   <div class="stat-value mt-2" id="stat-total-records"><?php echo e($total_records); ?></div>
                 </div>
                 <div class="stat-icon stat-icon-primary">
-                  <i class="fas fa-fingerprint"></i>
+                  <i class="fas fa-fingerprint" aria-hidden="true"></i>
                 </div>
               </div>
-              <p class="text-muted mb-0 mt-3">All captured RFID entries</p>
             </div>
           </div>
         </div>
@@ -121,14 +120,13 @@ include('dashboard.php');
             <div class="card-body p-4">
               <div class="d-flex justify-content-between align-items-start">
                 <div>
-                  <div class="stat-label">Today</div>
+                  <div class="stat-label">Check-ins today</div>
                   <div class="stat-value mt-2" id="stat-today-records"><?php echo e($today_records); ?></div>
                 </div>
-                <div class="stat-icon stat-icon-primary">
-                  <i class="fas fa-clock"></i>
+                <div class="stat-icon stat-icon-green">
+                  <i class="far fa-clock" aria-hidden="true"></i>
                 </div>
               </div>
-              <p class="text-muted mb-0 mt-3">Check-ins recorded today</p>
             </div>
           </div>
         </div>
@@ -138,14 +136,13 @@ include('dashboard.php');
             <div class="card-body p-4">
               <div class="d-flex justify-content-between align-items-start">
                 <div>
-                  <div class="stat-label">Unique cards</div>
+                  <div class="stat-label">Cards seen</div>
                   <div class="stat-value mt-2" id="stat-unique-cards"><?php echo e($unique_cards); ?></div>
                 </div>
-                <div class="stat-icon stat-icon-primary">
-                  <i class="fas fa-tags"></i>
+                <div class="stat-icon stat-icon-blue">
+                  <i class="far fa-id-card" aria-hidden="true"></i>
                 </div>
               </div>
-              <p class="text-muted mb-0 mt-3">Different RFID cards seen</p>
             </div>
           </div>
         </div>
@@ -155,14 +152,13 @@ include('dashboard.php');
             <div class="card-body p-4">
               <div class="d-flex justify-content-between align-items-start">
                 <div>
-                  <div class="stat-label">Admin users</div>
+                  <div class="stat-label">Dashboard accounts</div>
                   <div class="stat-value mt-2" id="stat-total-users"><?php echo e($total_users); ?></div>
                 </div>
-                <div class="stat-icon stat-icon-primary">
-                  <i class="fas fa-user-shield"></i>
+                <div class="stat-icon stat-icon-orange">
+                  <i class="fas fa-users" aria-hidden="true"></i>
                 </div>
               </div>
-              <p class="text-muted mb-0 mt-3">Dashboard accounts</p>
             </div>
           </div>
         </div>
@@ -170,12 +166,12 @@ include('dashboard.php');
 
       <div class="row">
         <div class="col-lg-8">
-          <div class="card">
+          <div class="card overview-detail-card">
             <div class="card-header p-4">
               <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start">
                 <div>
-                  <h3 class="font-weight-bold mb-1">Weekly Check-In Activity</h3>
-                  <p class="text-muted mb-0">Rolling 7-day activity window</p>
+                  <h2 class="overview-section-title mb-1">Check-in activity</h2>
+                  <p class="text-muted mb-0">Last 7 days</p>
                 </div>
                 <div class="trend-summary mt-3 mt-md-0 text-md-right">
                   <strong id="trend-weekly-total"><?php echo e($weekly_total); ?></strong> check-ins in the last 7 days<br>
@@ -223,26 +219,30 @@ include('dashboard.php');
         </div>
 
         <div class="col-lg-4">
-          <div class="card">
+          <div class="card overview-detail-card">
             <div class="card-header p-4">
-              <h3 class="card-title font-weight-bold">Quick Actions</h3>
+              <h2 class="overview-section-title mb-0">Quick actions</h2>
             </div>
             <div class="card-body p-4">
               <a href="records.php?record_date=<?php echo e(date('Y-m-d')); ?>" class="action-button mb-2">
                 <i class="fas fa-calendar-check text-success"></i>
                 <span>Review today’s records</span>
+                <i class="fas fa-chevron-right action-arrow" aria-hidden="true"></i>
               </a>
               <a href="records.php" class="action-button mb-2">
                 <i class="fas fa-search text-primary"></i>
                 <span>Search all check-ins</span>
+                <i class="fas fa-chevron-right action-arrow" aria-hidden="true"></i>
               </a>
               <a href="users.php" class="action-button mb-2">
                 <i class="fas fa-user-cog text-info"></i>
                 <span>Manage users</span>
+                <i class="fas fa-chevron-right action-arrow" aria-hidden="true"></i>
               </a>
               <a href="profile.php" class="action-button">
                 <i class="fas fa-shield-alt text-warning"></i>
                 <span>Update profile</span>
+                <i class="fas fa-chevron-right action-arrow" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -252,36 +252,33 @@ include('dashboard.php');
       <div class="row">
         <div class="col-12">
           <div class="card">
-            <div class="card-header p-4">
-              <h3 class="card-title font-weight-bold">Recent Check-ins</h3>
+            <div class="card-header overview-table-header p-4">
+              <h2 class="overview-section-title mb-0">Recent check-ins</h2>
+              <a class="overview-table-link" href="records.php">All records <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="card-body table-responsive p-0">
               <table class="table app-table mb-0">
                 <thead>
                   <tr>
-                    <th class="text-center">S/N</th>
-                    <th class="text-center">Student</th>
-                    <th class="text-center">Matric Number</th>
-                    <th class="text-center">Card ID</th>
-                    <th class="text-center">Time</th>
+                    <th scope="col">Student</th>
+                    <th scope="col">Matric number</th>
+                    <th scope="col">Card ID</th>
+                    <th scope="col">Time</th>
                   </tr>
                 </thead>
                 <tbody id="recent-records-body">
                   <?php if (mysqli_num_rows($recent_records) > 0): ?>
-                    <?php $recent_count = 0; ?>
                     <?php while ($record = mysqli_fetch_assoc($recent_records)): ?>
-                      <?php $recent_count++; ?>
                       <tr>
-                        <td class="text-center"><?php echo e($recent_count); ?></td>
-                        <td class="text-center"><strong><?php echo e($record['name']); ?></strong></td>
-                        <td class="text-center"><?php echo e($record['matricnum']); ?></td>
-                        <td class="text-center"><span class="id-badge"><?php echo e($record['cardid']); ?></span></td>
-                        <td class="text-center"><?php echo e(date('M j, Y g:i A', strtotime($record['timestamp']))); ?></td>
+                        <td><strong><?php echo e($record['name']); ?></strong></td>
+                        <td><?php echo e($record['matricnum']); ?></td>
+                        <td><span class="id-badge"><?php echo e($record['cardid']); ?></span></td>
+                        <td><?php echo e(date('M j, Y g:i A', strtotime($record['timestamp']))); ?></td>
                       </tr>
                     <?php endwhile; ?>
                   <?php else: ?>
                     <tr>
-                      <td colspan="5" class="text-center text-muted">No check-ins have been recorded yet.</td>
+                      <td colspan="4" class="text-center text-muted">No check-ins have been recorded yet.</td>
                     </tr>
                   <?php endif; ?>
                 </tbody>
@@ -378,24 +375,18 @@ include('dashboard.php');
     if (!tbody) return;
 
     if (!records.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No check-ins have been recorded yet.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No check-ins have been recorded yet.</td></tr>';
       return;
     }
 
-    tbody.innerHTML = records.map((record, index) => `
+    tbody.innerHTML = records.map((record) => `
       <tr>
-        <td class="text-center">${index + 1}</td>
-        <td class="text-center"><strong>${escapeHtml(record.name)}</strong></td>
-        <td class="text-center">${escapeHtml(record.matricnum)}</td>
-        <td class="text-center"><span class="id-badge">${escapeHtml(record.cardid)}</span></td>
-        <td class="text-center">${escapeHtml(record.time)}</td>
+        <td><strong>${escapeHtml(record.name)}</strong></td>
+        <td>${escapeHtml(record.matricnum)}</td>
+        <td><span class="id-badge">${escapeHtml(record.cardid)}</span></td>
+        <td>${escapeHtml(record.time)}</td>
       </tr>
     `).join('');
-
-    if (window.applyTableSearch) {
-      const searchInput = document.querySelector('.js-table-search');
-      window.applyTableSearch(searchInput ? searchInput.value : '');
-    }
   }
 
   async function refreshDashboard() {
